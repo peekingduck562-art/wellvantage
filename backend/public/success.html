@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Success - WellVantage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 48px;
+            max-width: 720px;
+            width: 100%;
+        }
+        
+        .success-icon {
+            font-size: 64px;
+            text-align: center;
+            margin-bottom: 16px;
+            animation: bounce 0.6s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        h1 {
+            color: #1a1a1a;
+            font-size: 32px;
+            margin-bottom: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        
+        .user-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .user-info h3 {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .user-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .user-detail:last-child {
+            border-bottom: none;
+        }
+        
+        .user-detail .label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .user-detail .value {
+            color: #333;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .token-section {
+            margin-bottom: 24px;
+        }
+        
+        .token-section h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .token-box {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 16px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+        
+        .token-text {
+            color: #00ff00;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            word-break: break-all;
+            line-height: 1.6;
+            margin: 0;
+            user-select: all;
+        }
+        
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        
+        .copy-btn:hover {
+            background: #5568d3;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+        
+        .copy-btn.copied {
+            background: #10b981;
+        }
+        
+        .curl-example {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+        
+        .curl-example h4 {
+            color: #667eea;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .curl-example pre {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .curl-example pre code {
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .expire-notice {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">✅</div>
+        <h1>Authentication Successful!</h1>
+        <p class="subtitle">You're all set. Use your access token below for API requests.</p>
+        
+        <div class="user-info">
+            <h3>User Information</h3>
+            <div class="user-detail">
+                <span class="label">User ID:</span>
+                <span class="value" id="userId">-</span>
+            </div>
+            <div class="user-detail">
+                <span class="label">Email:</span>
+                <span class="value" id="userEmail">-</span>
+            </div>
+            <div class="user-detail">
+                <span class="label">Name:</span>
+                <span class="value" id="userName">-</span>
+            </div>
+        </div>
+        
+        <div class="token-section">
+            <h3>🔑 Access Token</h3>
+            <div class="token-box">
+                <pre class="token-text" id="tokenText">Loading...</pre>
+            </div>
+            <button class="copy-btn" id="copyBtn">
+                📋 Copy Token to Clipboard
+            </button>
+        </div>
+        
+        <div class="curl-example">
+            <h4>Example: GraphQL Me Query</h4>
+            <pre><code>curl -X POST http://localhost:8000/graphql \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -d '{"query":"{ me { id email name role } }"}'</code></pre>
+        </div>
+        
+        <div class="expire-notice">
+            ⏰ This token expires in 24 hours. You'll need to sign in again after that.
+        </div>
+        
+        <div class="actions">
+            <a href="http://localhost:8000/graphql" class="btn btn-primary">
+                📚 Open GraphQL Playground
+            </a>
+            <button id="testBtn" class="btn btn-secondary">
+                🧪 Test Token
+            </button>
+        </div>
+    </div>
+    
+    <script src="/success.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AvailabilitySlotType {
+  clientId: String
+  createdAt: DateTime!
+  endTime: DateTime!
+  id: String!
+  isRecurring: Boolean!
+  notes: String
+  recurrenceRule: String
+  startTime: DateTime!
+  status: SlotStatus!
+  timezone: String!
+  title: String!
+  trainerId: String!
+  updatedAt: DateTime!
+}
+
+input AvailabilitySlotsFilterInput {
+  date: DateTime
+  from: DateTime
+  status: SlotStatus
+  to: DateTime
+  trainerId: String
+}
+
+input CreateAvailabilitySlotInput {
+  endTime: DateTime!
+  isRecurring: Boolean
+  notes: String
+  recurrenceRule: String
+  startTime: DateTime!
+  timezone: String!
+  title: String!
+}
+
+input CreateExerciseInput {
+  durationSeconds: Int
+  exerciseOrder: Int
+  name: String!
+  notes: String
+  reps: String
+  sets: Int
+}
+
+input CreateWorkoutDayInput {
+  muscleGroup: String
+  notes: String
+}
+
+input CreateWorkoutPlanInput {
+  notes: String
+  title: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type ExerciseType {
+  createdAt: DateTime!
+  durationSeconds: Int
+  exerciseOrder: Int!
+  id: String!
+  name: String!
+  notes: String
+  reps: String
+  sets: Int
+  updatedAt: DateTime!
+  workoutDayId: String!
+}
+
+type Mutation {
+  addExercise(dayId: String!, input: CreateExerciseInput!, planId: String!): ExerciseType!
+  addWorkoutDay(input: CreateWorkoutDayInput!, planId: String!): WorkoutDayType!
+  bookSlot(slotId: String!): AvailabilitySlotType!
+  cancelBooking(slotId: String!): AvailabilitySlotType!
+  createAvailabilitySlot(input: CreateAvailabilitySlotInput!): AvailabilitySlotType!
+  createWorkoutPlan(input: CreateWorkoutPlanInput!): WorkoutPlanType!
+  deleteAvailabilitySlot(id: String!): AvailabilitySlotType!
+  deleteExercise(dayId: String!, exerciseId: String!, planId: String!): ExerciseType!
+  deleteWorkoutDay(dayId: String!, planId: String!): WorkoutDayType!
+  deleteWorkoutPlan(id: String!): WorkoutPlanType!
+  updateAvailabilitySlot(id: String!, input: UpdateAvailabilitySlotInput!): AvailabilitySlotType!
+  updateExercise(dayId: String!, exerciseId: String!, input: UpdateExerciseInput!, planId: String!): ExerciseType!
+  updateWorkoutDay(dayId: String!, input: UpdateWorkoutDayInput!, planId: String!): WorkoutDayType!
+  updateWorkoutPlan(id: String!, input: UpdateWorkoutPlanInput!): WorkoutPlanType!
+}
+
+type Query {
+  availabilitySlot(id: String!): AvailabilitySlotType!
+  availabilitySlots(filter: AvailabilitySlotsFilterInput): [AvailabilitySlotType!]!
+  me: UserType!
+  workoutDays(planId: String!): [WorkoutDayType!]!
+  workoutPlan(id: String!): WorkoutPlanType!
+  workoutPlans: [WorkoutPlanType!]!
+}
+
+enum Role {
+  CLIENT
+  TRAINER
+}
+
+enum SlotStatus {
+  BOOKED
+  CANCELED
+  OPEN
+}
+
+input UpdateAvailabilitySlotInput {
+  endTime: DateTime
+  isRecurring: Boolean
+  notes: String
+  recurrenceRule: String
+  startTime: DateTime
+  status: SlotStatus
+  timezone: String
+  title: String
+}
+
+input UpdateExerciseInput {
+  durationSeconds: Int
+  exerciseOrder: Int
+  name: String
+  notes: String
+  reps: String
+  sets: Int
+}
+
+input UpdateWorkoutDayInput {
+  dayOrder: Int
+  muscleGroup: String
+  name: String
+  notes: String
+}
+
+input UpdateWorkoutPlanInput {
+  notes: String
+  title: String
+}
+
+type UserType {
+  createdAt: DateTime!
+  email: String!
+  googleId: String
+  id: String!
+  lastLoginAt: DateTime
+  name: String!
+  profilePicture: String
+  role: Role!
+  updatedAt: DateTime!
+}
+
+type WorkoutDayType {
+  createdAt: DateTime!
+  dayOrder: Int!
+  exercises: [ExerciseType]
+  id: String!
+  muscleGroup: String
+  name: String!
+  notes: String
+  updatedAt: DateTime!
+  workoutPlanId: String!
+}
+
+type WorkoutPlanType {
+  createdAt: DateTime!
+  days: [WorkoutDayType]
+  id: String!
+  notes: String
+  title: String!
+  trainerId: String!
+  updatedAt: DateTime!
+}

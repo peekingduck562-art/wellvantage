@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../prisma/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// Auth Service Models
+// ============================================
+
+model User {
+  id             String   @id @default(uuid()) @db.Uuid
+  email          String   @unique
+  name           String
+  googleId       String?  @unique
+  profilePicture String?
+  role           Role     @default(TRAINER)
+  lastLoginAt    DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("users")
+}
+
+enum Role {
+  TRAINER
+  CLIENT
+}
+
+// ============================================
+// Workout Service Models
+// ============================================
+
+model WorkoutPlan {
+  id        String       @id @default(uuid())
+  trainerId String
+  title     String
+  notes     String?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  days      WorkoutDay[]
+
+  @@index([trainerId])
+}
+
+model WorkoutDay {
+  id             String     @id @default(uuid())
+  workoutPlanId  String
+  name           String
+  dayOrder       Int
+  muscleGroup    String?
+  notes          String?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  exercises      Exercise[]
+
+  workoutPlan WorkoutPlan @relation(fields: [workoutPlanId], references: [id], onDelete: Cascade)
+
+  @@index([workoutPlanId])
+}
+
+model Exercise {
+  id             String   @id @default(uuid())
+  workoutDayId   String
+  name           String
+  sets           Int?
+  reps           String?
+  durationSeconds Int?
+  exerciseOrder  Int
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  workoutDay WorkoutDay @relation(fields: [workoutDayId], references: [id], onDelete: Cascade)
+
+  @@index([workoutDayId])
+}
+
+// ============================================
+// Availability Service Models
+// ============================================
+
+enum SlotStatus {
+  OPEN
+  BOOKED
+  CANCELED
+}
+
+model AvailabilitySlot {
+  id             String     @id @default(uuid())
+  trainerId      String
+  clientId       String?    // null = not yet booked
+  title          String
+  startTime      DateTime
+  endTime        DateTime
+  timezone       String
+  status         SlotStatus @default(OPEN)
+  isRecurring    Boolean    @default(false)
+  recurrenceRule String?
+  notes          String?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([trainerId])
+  @@index([startTime])
+  @@index([clientId])
+}
